@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vector_cache/
+vector_store/*.faiss
+vector_store/*.json
+logs/*.txt
+.DS_Store

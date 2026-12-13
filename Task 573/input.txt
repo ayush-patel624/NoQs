@@ -1,0 +1,7 @@
+invoice_text = """
+Hey there, just wanted to let you know I got that bill
+from Miller's Office Supplies. It was dated March 12th,
+2026. They charged us for 12 Ergonomic Chairs and the
+total came out to exactly $1,450.50 including tax.
+The reference number is INV-99.
+"""
