@@ -1,0 +1,17 @@
+Task Summary: AI Sentiment Analysis Engine for Google Sheets
+
+I built and deployed a custom Google Sheets function (=AI_CLASSIFY(text)) using Google Apps Script to automate customer feedback sentiment analysis directly inside a spreadsheet.
+
+Key Implementation Details:
+- API Connectivity: Connected Google Sheets to the Google Gemini API (gemini-3.5-flash-lite via the OpenAI-compatible endpoint) using UrlFetchApp.fetch() with a POST request and Authorization: Bearer header authentication.
+- Custom Formula (=AI_CLASSIFY): Engineered a reusable function that accepts any cell reference or text string, sends it to the LLM with a structured prompt, parses the JSON response, and returns a clean, single-word classification (Positive, Negative, or Neutral).
+- Validation and Error Handling: Implemented empty-cell checks (returning "Pending"), HTTP status verification, and a try-catch block to gracefully return "Error" on API timeouts or network failures. External service permissions were authorized via a dedicated testAuth() function, and the formula was tested and verified across 5+ rows of sample customer feedback.
+
+Why System Prompts Should Be Embedded in the Script (Instead of User-Written Cell Prompts):
+1. Output Standardization: Hardcoding the system prompt guarantees that every row returns strictly one of three exact labels (Positive, Negative, or Neutral). If users wrote their own prompts in cells, the AI might return inconsistent phrasing (such as "Mostly happy" or "The customer seems upset"), which breaks pivot tables, filters, and charts.
+2. Usability for Non-Technical Users: Team members only need to type =AI_CLASSIFY(A2) without needing to know prompt engineering or repeatedly typing long instructions.
+3. Centralized Control and Governance: If business rules change (for example, adding a "Mixed" category), updating the system prompt in one place inside Apps Script immediately updates the entire spreadsheet without editing hundreds of individual cells.
+4. Reduced Errors and Hallucinations: Keeping the instructions locked in the system role prevents accidental typos or vague user phrasing from causing unexpected or verbose responses.
+
+Token Limit Configuration:
+I set max_tokens: 20 (along with temperature: 0 for deterministic output) in the API request payload. Because the model only needs to return a single category word, capping the output tokens prevents verbose explanations and keeps API usage and costs minimal when scaling across thousands of rows.
